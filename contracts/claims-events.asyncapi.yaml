@@ -1,7 +1,7 @@
 asyncapi: 2.6.0
 info:
   title: Corvane claims and payments events
-  version: 1.4.0
+  version: 1.5.0
 servers:
   confluent:
     url: pkc-corvane.europe-west2.gcp.confluent.cloud:9092
@@ -19,6 +19,9 @@ channels:
   payments.settled.v1:
     description: The bank settled a payout. Producer payments-gateway; consumer claims-service.
     subscribe: { message: { $ref: '#/components/messages/PaymentSettled' } }
+  payments.returned.v1:
+    description: The receiving bank sent a payout back. Producer payments-gateway; no consumer yet (claims-service from 2027, ADR-0014).
+    subscribe: { message: { $ref: '#/components/messages/PaymentReturned' } }
   claims.closed.v1:
     description: A claim was closed. Producer claims-service; consumer warehouse-loader.
     subscribe: { message: { $ref: '#/components/messages/ClaimClosed' } }
@@ -31,5 +34,6 @@ components:
     ClaimRegistered: { payload: { $ref: 'avro/claim-registered.avsc' }, schemaFormat: application/vnd.apache.avro;version=1.9.0 }
     ClaimApproved: { payload: { $ref: 'avro/claim-approved.avsc' }, schemaFormat: application/vnd.apache.avro;version=1.9.0 }
     PaymentSettled: { payload: { $ref: 'avro/payment-settled.avsc' }, schemaFormat: application/vnd.apache.avro;version=1.9.0 }
+    PaymentReturned: { payload: { $ref: 'avro/payment-returned.avsc' }, schemaFormat: application/vnd.apache.avro;version=1.9.0 }
     ClaimClosed: { payload: { $ref: 'avro/claim-closed.avsc' }, schemaFormat: application/vnd.apache.avro;version=1.9.0 }
     ClaimReopened: { payload: { $ref: 'avro/claim-reopened.avsc' }, schemaFormat: application/vnd.apache.avro;version=1.9.0 }

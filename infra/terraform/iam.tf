@@ -24,3 +24,13 @@ resource "google_secret_manager_secret" "clearriver_api_key" {
     }
   }
 }
+
+# Signs ClearRiver's returned-payout notices (payments-gateway internal/returns, ADR-0014).
+resource "google_secret_manager_secret" "clearriver_returns_signing_key" {
+  secret_id = "clearriver-returns-signing-key-${var.environment}"
+  replication {
+    user_managed {
+      replicas { location = "europe-west2" }
+    }
+  }
+}

@@ -20,7 +20,7 @@ The billing file (`BILLREC`, 64 bytes) is loaded by the data platform's Airflow 
 |---|---|---|
 | `CLMI` | `CLMINQ0` | Claims inquiry, read-only. Being replaced by `GET /v1/claims/{id}/summary`. |
 | `PRMC` (CTG mirror) | `PRMCALC0` | Premium calculation for policy-admin, through CTG server `CORVCTG1`. Prod only. |
-| `PRMQ` | `PRMQ000` | Branch phone quote. Source lost in 2016; only the load module exists. |
+| `PRMQ` | `PRMQ000` | Branch phone quote (Marine Cargo). Links to `PRMCALC0`. Source recovered Nov 2026 from the 2015 listing (CR-4502). |
 
 ## Not run
 

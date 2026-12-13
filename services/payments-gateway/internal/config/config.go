@@ -12,6 +12,8 @@ type Config struct {
 	KafkaBootstrap     string
 	ApprovedTopic      string
 	SettledTopic       string
+	ReturnedTopic      string
+	ReturnsSecret      string
 	ClearRiverURL      string
 	ClearRiverClientID string
 	ClearRiverSecret   string
@@ -25,6 +27,8 @@ func Load() Config {
 		KafkaBootstrap:     env("KAFKA_BOOTSTRAP", "kafka.corvane.internal:9092"),
 		ApprovedTopic:      env("APPROVED_TOPIC", "claims.approved.v1"),
 		SettledTopic:       env("SETTLED_TOPIC", "payments.settled.v1"),
+		ReturnedTopic:      env("RETURNED_TOPIC", "payments.returned.v1"),
+		ReturnsSecret:      env("CLEARRIVER_RETURNS_SIGNING_KEY", ""), // from Secret Manager, like the client secret
 		ClearRiverURL:      env("CLEARRIVER_URL", "https://api.clearriver-bank.example/payouts/v2"),
 		ClearRiverClientID: env("CLEARRIVER_CLIENT_ID", ""),
 		ClearRiverSecret:   env("CLEARRIVER_CLIENT_SECRET", ""), // ${CLEARRIVER_CLIENT_SECRET}

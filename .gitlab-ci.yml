@@ -32,7 +32,7 @@ warehouse-loader:test:
 payments-gateway:build:
   stage: build
   image: golang:1.22
-  script: [cd services/payments-gateway, go build ./...]   # no tests exist for this service
+  script: [cd services/payments-gateway, go vet ./..., go test ./..., go build ./...]
 
 notifications:test:
   stage: test

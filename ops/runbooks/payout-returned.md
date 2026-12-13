@@ -1,9 +1,9 @@
 # Runbook: a payout came back from the bank
 
-**Trigger:** a returned payout shows in the ClearRiver portal (there is no alert for this yet).
+**Trigger:** payments-gateway marks the payment RETURNED and publishes `payments.returned.v1` (ADR-0014).
 
 ClearRiver returns a payout when the receiving bank rejects it: account closed, name mismatch, or an overseas IBAN that
-does not validate. The claim stays APPROVED; `claims.payment` keeps the SENT row.
+does not validate. The claim stays APPROVED; `claims.payment` now holds the row as RETURNED with the bank's reason.
 
 1. Find the return in the ClearRiver portal by the claim reference (the claim number).
 2. Ask the claims handler to confirm the payee's bank details with the customer. Never take new details by email.

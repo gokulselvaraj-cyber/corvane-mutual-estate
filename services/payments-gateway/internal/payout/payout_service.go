@@ -45,9 +45,15 @@ func NewService(bank *clearriver.Client, db *store.Store, pub *publisher.Publish
 
 func (s *Service) BreakerOpen() bool { return s.breaker.State() == gobreaker.StateOpen }
 
+// IdempotencyKey is the claim id + approval sequence. A re-issued payout (new approvalSeq) gets a new key,
+// so ClearRiver does not dedupe it against the returned one (ops/runbooks/payout-returned.md, ADR-0014).
+func IdempotencyKey(claimID string, approvalSeq int) string {
+	return fmt.Sprintf("%s-%d", claimID, approvalSeq)
+}
+
 // Pay sends the payout with retries, stores claims.payment and publishes payments.settled.v1.
 func (s *Service) Pay(ctx context.Context, r Request) error {
-	key := fmt.Sprintf("%s-%d", r.ClaimID, r.ApprovalSeq)
+	key := IdempotencyKey(r.ClaimID, r.ApprovalSeq)
 	if done, err := s.db.Exists(ctx, key); err != nil {
 		return err
 	} else if done {

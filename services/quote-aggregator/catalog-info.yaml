@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: quote-aggregator
+  description: CompareCover price-comparison adapter; maps aggregator quote requests to policy-admin quotes.
+  tags: [python, adapter, quotes]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: team-distribution
+  system: corvane-insurance-platform
+  consumesApis: [policy-admin-api]
+  dependsOn:
+    - component:policy-admin

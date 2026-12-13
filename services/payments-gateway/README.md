@@ -7,4 +7,7 @@ payment in `claims.payment` and publishes `payments.settled.v1` (claims-service 
   5 consecutive failures, half-open after 60 s).
 * Idempotency: the claim id + approval sequence is the `idempotency_key`; ClearRiver dedupes on the
   `Idempotency-Key` header and we keep a unique index on `claims.payment.idempotency_key`.
-* No automated tests yet (PAY-77). Owner: team-payments.
+* Returned payouts: ClearRiver posts a signed notice to `POST /webhooks/clearriver/returns`
+  (`internal/returns`). The payment becomes `RETURNED` and `payments.returned.v1` is published. Re-issue stays
+  manual (ops/runbooks/payout-returned.md, ADR-0014).
+* Tests: `go test ./...` (payout keys and the breaker, return-notice signatures); run in CI. Owner: team-payments.

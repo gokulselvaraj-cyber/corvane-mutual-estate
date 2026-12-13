@@ -5,7 +5,7 @@ import logging
 
 from . import settings as cfg
 from .models import Decision, Indicator, ScoreRequest, ScoreResponse
-from .rules import common, registry
+from .rules import claim_velocity, common, registry
 
 log = logging.getLogger(__name__)
 
@@ -33,6 +33,7 @@ class ScoringEngine:
     async def score(self, req: ScoreRequest) -> ScoreResponse:
         indicators: list[Indicator] = []
         indicators += common.evaluate(req)
+        indicators += claim_velocity.evaluate(req)
         line_rules = registry.for_line(req.line_code)
         indicators += line_rules.evaluate(req)
 
